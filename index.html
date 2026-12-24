@@ -34,15 +34,10 @@
       --shadow: 0 18px 40px rgba(4, 2, 12, 0.45);
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100%;
+      margin: 0; padding: 0; min-height: 100%;
       background-color: var(--bg);
       background-image:
         radial-gradient(circle at 12% 8%, var(--bg-glow-1), transparent 42%),
@@ -55,631 +50,143 @@
     }
 
     .app {
-      width: 100%;
-      max-width: 460px;
-      margin: 0 auto;
+      width: 100%; max-width: 460px; margin: 0 auto;
       padding: max(16px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      display: flex; flex-direction: column; gap: 14px;
     }
 
-    .header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 4px 2px;
-    }
-
-    .clock-block {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .live-time {
-      font-size: 1.55rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.1;
-    }
-
-    .live-date {
-      font-size: 0.85rem;
-      color: var(--muted);
-      text-transform: capitalize;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 2px; }
+    .clock-block { display: flex; flex-direction: column; gap: 2px; }
+    .live-time { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .live-date { font-size: 0.85rem; color: var(--muted); text-transform: capitalize; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
 
     .season-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text);
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border); font-size: 0.8rem; font-weight: 600; color: var(--text);
     }
-
-    .season-pill svg {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-    }
+    .season-pill svg { width: 15px; height: 15px; flex-shrink: 0; }
 
     .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s ease;
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: transform 0.15s ease, border-color 0.2s ease;
     }
-
-    .icon-btn:active {
-      transform: scale(0.93);
-    }
-
-    .icon-btn svg {
-      width: 17px;
-      height: 17px;
-    }
+    .icon-btn:active { transform: scale(0.93); }
+    .icon-btn svg { width: 17px; height: 17px; }
 
     .sim-banner {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--amber-soft);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      font-size: 0.82rem;
-      color: #fde68a;
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px; border-radius: var(--radius-sm);
+      background: var(--amber-soft); border: 1px solid rgba(251, 191, 36, 0.35);
+      font-size: 0.82rem; color: #fde68a;
     }
-
-    .sim-banner.active {
-      display: flex;
-    }
-
+    .sim-banner.active { display: flex; }
     .sim-banner button {
-      border: none;
-      border-radius: 999px;
-      background: var(--amber);
-      color: #1f1300;
-      font-weight: 700;
-      font-size: 0.78rem;
-      padding: 6px 11px;
-      cursor: pointer;
-      flex-shrink: 0;
+      border: none; border-radius: 999px; background: var(--amber); color: #1f1300;
+      font-weight: 700; font-size: 0.78rem; padding: 6px 11px; cursor: pointer; flex-shrink: 0;
     }
 
     .status-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 14px;
-      border-radius: var(--radius-md);
-      background: var(--card);
-      border: 1px solid var(--border);
-      font-size: 0.84rem;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px; border-radius: var(--radius-md);
+      background: var(--card); border: 1px solid var(--border); font-size: 0.84rem;
     }
+    .status-dot-wrap { display: flex; align-items: center; gap: 9px; font-weight: 600; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.16); flex-shrink: 0; }
+    .dot.hc { background: var(--mint); box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.22); }
+    .status-next { color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; text-align: right; }
 
-    .status-dot-wrap {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-weight: 600;
-    }
-
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.16);
-      flex-shrink: 0;
-    }
-
-    .dot.hc {
-      background: var(--mint);
-      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.22);
-    }
-
-    .status-next {
-      color: var(--muted);
-      font-size: 0.8rem;
-      font-variant-numeric: tabular-nums;
-      text-align: right;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(8px);
-    }
-
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow); backdrop-filter: blur(8px); }
     .hero {
-      background:
-        linear-gradient(160deg, rgba(124, 58, 237, 0.22) 0%, rgba(27, 19, 56, 0.94) 55%, rgba(15, 23, 52, 0.94) 100%);
-      border: 1px solid var(--border-strong);
-      position: relative;
-      overflow: hidden;
+      background: linear-gradient(160deg, rgba(124, 58, 237, 0.22) 0%, rgba(27, 19, 56, 0.94) 55%, rgba(15, 23, 52, 0.94) 100%);
+      border: 1px solid var(--border-strong); position: relative; overflow: hidden;
     }
+    .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .hero-label { display: inline-flex; align-items: center; gap: 7px; font-size: 0.82rem; font-weight: 600; color: #ddd6fe; letter-spacing: 0.01em; }
+    .hero-label svg { width: 17px; height: 17px; color: var(--cyan); }
 
-    .hero-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
+    .coverage-badge { padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap; }
+    .coverage-badge.ok { background: var(--mint-soft); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.34); }
+    .coverage-badge.warn { background: var(--amber-soft); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.35); }
 
-    .hero-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #ddd6fe;
-      letter-spacing: 0.01em;
-    }
-
-    .hero-label svg {
-      width: 17px;
-      height: 17px;
-      color: var(--cyan);
-    }
-
-    .coverage-badge {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      white-space: nowrap;
-    }
-
-    .coverage-badge.ok {
-      background: var(--mint-soft);
-      color: #6ee7b7;
-      border: 1px solid rgba(52, 211, 153, 0.34);
-    }
-
-    .coverage-badge.warn {
-      background: var(--amber-soft);
-      color: #fde68a;
-      border: 1px solid rgba(251, 191, 36, 0.35);
-    }
-
-    .dial-display {
-      text-align: center;
-      padding: 8px 4px 14px;
-    }
-
-    .dial-caption {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
+    .dial-display { text-align: center; padding: 8px 4px 14px; }
+    .dial-caption { font-size: 0.86rem; color: var(--muted); margin-bottom: 4px; }
     .dial-value {
-      font-size: clamp(3rem, 13vw, 4.1rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1.02;
+      font-size: clamp(3rem, 13vw, 4.1rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.02;
       font-variant-numeric: tabular-nums;
       background: linear-gradient(120deg, #ffffff 20%, #a5f3fc 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
     }
+    .dial-value.immediate { font-size: clamp(1.9rem, 8.2vw, 2.5rem); letter-spacing: -0.02em; }
+    .dial-sub { margin-top: 6px; font-size: 0.84rem; color: #c4b5fd; display: inline-flex; align-items: center; gap: 6px; }
 
-    .dial-value.immediate {
-      font-size: clamp(1.9rem, 8.2vw, 2.5rem);
-      letter-spacing: -0.02em;
-    }
+    .times-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+    .time-box { background: rgba(14, 9, 33, 0.56); border: 1px solid rgba(167, 139, 250, 0.16); border-radius: var(--radius-md); padding: 11px 12px; text-align: center; }
+    .time-box-label { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px; }
+    .time-box-value { font-size: 1.32rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text); }
+    .time-box-day { font-size: 0.75rem; color: var(--cyan); min-height: 1em; }
 
-    .dial-sub {
-      margin-top: 6px;
-      font-size: 0.84rem;
-      color: #c4b5fd;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .timeline-wrap { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(167, 139, 250, 0.16); }
+    .timeline-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.77rem; color: var(--muted); margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+    .timeline-track { position: relative; height: 22px; border-radius: 999px; background: rgba(14, 9, 33, 0.78); border: 1px solid rgba(167, 139, 250, 0.18); overflow: hidden; }
+    .tl-hc { position: absolute; top: 0; bottom: 0; background: rgba(34, 211, 238, 0.18); border-left: 1px dashed rgba(34, 211, 238, 0.7); border-right: 1px dashed rgba(34, 211, 238, 0.7); }
+    .tl-seg { position: absolute; top: 4px; bottom: 4px; border-radius: 999px; }
+    .tl-seg.hc { background: linear-gradient(90deg, #34d399, #22d3ee); box-shadow: 0 0 10px rgba(52, 211, 153, 0.45); }
+    .tl-seg.hp { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+    .tl-now { position: absolute; top: -2px; bottom: -2px; width: 2px; background: #f5f3ff; z-index: 4; }
+    .timeline-legend { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 8px; font-size: 0.72rem; color: var(--muted); }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .swatch { width: 9px; height: 9px; border-radius: 3px; }
+    .swatch.slot { background: rgba(34, 211, 238, 0.25); border: 1px solid rgba(34, 211, 238, 0.75); }
+    .swatch.run-hc { background: var(--mint); }
+    .swatch.run-hp { background: var(--amber); }
 
-    .times-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 4px;
-    }
-
-    .time-box {
-      background: rgba(14, 9, 33, 0.56);
-      border: 1px solid rgba(167, 139, 250, 0.16);
-      border-radius: var(--radius-md);
-      padding: 11px 12px;
-      text-align: center;
-    }
-
-    .time-box-label {
-      font-size: 0.74rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 2px;
-    }
-
-    .time-box-value {
-      font-size: 1.32rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      color: var(--text);
-    }
-
-    .time-box-day {
-      font-size: 0.75rem;
-      color: var(--cyan);
-      min-height: 1em;
-    }
-
-    .timeline-wrap {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(167, 139, 250, 0.16);
-    }
-
-    .timeline-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.77rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .timeline-track {
-      position: relative;
-      height: 22px;
-      border-radius: 999px;
-      background: rgba(14, 9, 33, 0.78);
-      border: 1px solid rgba(167, 139, 250, 0.18);
-      overflow: hidden;
-    }
-
-    .tl-hc {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      background: rgba(34, 211, 238, 0.18);
-      border-left: 1px dashed rgba(34, 211, 238, 0.7);
-      border-right: 1px dashed rgba(34, 211, 238, 0.7);
-    }
-
-    .tl-seg {
-      position: absolute;
-      top: 4px;
-      bottom: 4px;
-      border-radius: 999px;
-    }
-
-    .tl-seg.hc {
-      background: linear-gradient(90deg, #34d399, #22d3ee);
-      box-shadow: 0 0 10px rgba(52, 211, 153, 0.45);
-    }
-
-    .tl-seg.hp {
-      background: linear-gradient(90deg, #f59e0b, #fbbf24);
-    }
-
-    .tl-now {
-      position: absolute;
-      top: -2px;
-      bottom: -2px;
-      width: 2px;
-      background: #f5f3ff;
-      z-index: 4;
-    }
-
-    .timeline-legend {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .swatch {
-      width: 9px;
-      height: 9px;
-      border-radius: 3px;
-    }
-
-    .swatch.slot {
-      background: rgba(34, 211, 238, 0.25);
-      border: 1px solid rgba(34, 211, 238, 0.75);
-    }
-
-    .swatch.run-hc {
-      background: var(--mint);
-    }
-
-    .swatch.run-hp {
-      background: var(--amber);
-    }
-
-    .alt-section {
-      margin-top: 14px;
-    }
-
-    .alt-label {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .pills-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
+    .alt-section { margin-top: 14px; }
+    .alt-label { font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; }
+    .pills-row { display: flex; flex-wrap: wrap; gap: 7px; }
     .pill-btn {
-      border: 1px solid var(--border);
-      background: rgba(14, 9, 33, 0.55);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 7px 12px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+      border: 1px solid var(--border); background: rgba(14, 9, 33, 0.55); color: var(--text);
+      border-radius: 999px; padding: 7px 12px; font-size: 0.84rem; font-weight: 600;
+      font-variant-numeric: tabular-nums; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
     }
+    .pill-btn:active { transform: scale(0.95); }
+    .pill-btn.active { background: var(--primary); border-color: #c4b5fd; color: #fff; }
 
-    .pill-btn:active {
-      transform: scale(0.95);
-    }
+    .info-note { margin-top: 12px; padding: 10px 12px; border-radius: var(--radius-sm); font-size: 0.8rem; line-height: 1.4; background: var(--amber-soft); border: 1px solid rgba(251, 191, 36, 0.3); color: #fde68a; }
+    .info-note.soft { background: var(--cyan-soft); border-color: rgba(34, 211, 238, 0.28); color: #cffafe; }
 
-    .pill-btn.active {
-      background: var(--primary);
-      border-color: #c4b5fd;
-      color: #fff;
-    }
+    .card-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .card-title { display: inline-flex; align-items: center; gap: 8px; font-size: 0.94rem; font-weight: 700; }
+    .card-title svg { width: 18px; height: 18px; color: var(--accent); }
+    .card-hint { font-size: 0.76rem; color: var(--muted); }
 
-    .info-note {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      font-size: 0.8rem;
-      line-height: 1.4;
-      background: var(--amber-soft);
-      border: 1px solid rgba(251, 191, 36, 0.3);
-      color: #fde68a;
-    }
+    .stepper { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: rgba(14, 9, 33, 0.55); border: 1px solid rgba(167, 139, 250, 0.16); border-radius: var(--radius-md); padding: 6px; margin-bottom: 10px; }
+    .step-btn { width: 46px; height: 40px; border-radius: 12px; border: 1px solid var(--border); background: var(--card-elevated); color: var(--text); font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .step-btn:active { transform: scale(0.95); }
+    .step-readout { text-align: center; font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 
-    .info-note.soft {
-      background: var(--cyan-soft);
-      border-color: rgba(34, 211, 238, 0.28);
-      color: #cffafe;
-    }
+    .midday-summary { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .midday-dial { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--cyan); }
+    .midday-window { font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .meter { width: 100%; height: 9px; border-radius: 999px; background: rgba(14, 9, 33, 0.72); overflow: hidden; margin: 8px 0; }
+    .meter-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--cyan), var(--accent)); transition: width 0.25s ease; }
+    .midday-detail { font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
+    .midday-detail strong { color: var(--text); }
 
-    .card-title-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .schedule-list { display: flex; flex-direction: column; gap: 8px; }
+    .schedule-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: var(--radius-sm); background: rgba(14, 9, 33, 0.48); border: 1px solid rgba(167, 139, 250, 0.14); font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+    .schedule-row.active-slot { border-color: rgba(52, 211, 153, 0.55); background: rgba(52, 211, 153, 0.1); }
+    .schedule-row .tag { font-weight: 600; color: var(--text); }
+    .schedule-row .hours { color: var(--cyan); font-weight: 700; }
 
-    .card-title {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.94rem;
-      font-weight: 700;
-    }
+    details.sim-drawer { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 15px; }
+    details.sim-drawer summary { cursor: pointer; font-size: 0.84rem; font-weight: 600; color: var(--muted); list-style: none; display: flex; align-items: center; justify-content: space-between; }
+    details.sim-drawer summary::-webkit-details-marker { display: none; }
+    details.sim-drawer[open] summary { margin-bottom: 12px; color: var(--text); }
+    .sim-input { width: 100%; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: rgba(14, 9, 33, 0.8); color: var(--text); font-size: 0.92rem; margin-bottom: 10px; color-scheme: dark; }
 
-    .card-title svg {
-      width: 18px;
-      height: 18px;
-      color: var(--accent);
-    }
-
-    .card-hint {
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    .stepper {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: rgba(14, 9, 33, 0.55);
-      border: 1px solid rgba(167, 139, 250, 0.16);
-      border-radius: var(--radius-md);
-      padding: 6px;
-      margin-bottom: 10px;
-    }
-
-    .step-btn {
-      width: 46px;
-      height: 40px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card-elevated);
-      color: var(--text);
-      font-size: 1.05rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .step-btn:active {
-      transform: scale(0.95);
-    }
-
-    .step-readout {
-      text-align: center;
-      font-size: 1.25rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .midday-summary {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .midday-dial {
-      font-size: 1.35rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      color: var(--cyan);
-    }
-
-    .midday-window {
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .meter {
-      width: 100%;
-      height: 9px;
-      border-radius: 999px;
-      background: rgba(14, 9, 33, 0.72);
-      overflow: hidden;
-      margin: 8px 0;
-    }
-
-    .meter-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--cyan), var(--accent));
-      transition: width 0.25s ease;
-    }
-
-    .midday-detail {
-      font-size: 0.82rem;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    .midday-detail strong {
-      color: var(--text);
-    }
-
-    .schedule-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .schedule-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background: rgba(14, 9, 33, 0.48);
-      border: 1px solid rgba(167, 139, 250, 0.14);
-      font-size: 0.84rem;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .schedule-row.active-slot {
-      border-color: rgba(52, 211, 153, 0.55);
-      background: rgba(52, 211, 153, 0.1);
-    }
-
-    .schedule-row .tag {
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .schedule-row .hours {
-      color: var(--cyan);
-      font-weight: 700;
-    }
-
-    details.sim-drawer {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px 15px;
-    }
-
-    details.sim-drawer summary {
-      cursor: pointer;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--muted);
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    details.sim-drawer summary::-webkit-details-marker {
-      display: none;
-    }
-
-    details.sim-drawer[open] summary {
-      margin-bottom: 12px;
-      color: var(--text);
-    }
-
-    .sim-input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: rgba(14, 9, 33, 0.8);
-      color: var(--text);
-      font-size: 0.92rem;
-      margin-bottom: 10px;
-      color-scheme: dark;
-    }
-
-    .footer {
-      text-align: center;
-      font-size: 0.74rem;
-      color: rgba(166, 158, 201, 0.72);
-      padding: 4px 8px 6px;
-    }
+    .footer { text-align: center; font-size: 0.74rem; color: rgba(166, 158, 201, 0.72); padding: 4px 8px 6px; }
   </style>
 </head>
 <body>
@@ -730,9 +237,7 @@
       <div class="dial-display">
         <div class="dial-caption" id="dialCaption">Régler « Fin dans » sur</div>
         <div class="dial-value" id="dialValue">--</div>
-        <div class="dial-sub" id="dialSub">
-          <span>Lave-linge &amp; sèche-linge ensemble</span>
-        </div>
+        <div class="dial-sub" id="dialSub"><span>Lave-linge &amp; sèche-linge ensemble</span></div>
       </div>
 
       <div class="times-grid">
@@ -762,7 +267,7 @@
       </div>
 
       <div class="alt-section" id="altSection" style="display:none;">
-        <div class="alt-label">Autres réglages 0,5 h tout aussi optimaux :</div>
+        <div class="alt-label">Autres réglages tout aussi optimaux :</div>
         <div class="pills-row" id="altPills"></div>
       </div>
 
@@ -815,10 +320,7 @@
         <span class="midday-window" id="middayRatio">--</span>
       </div>
 
-      <div class="meter">
-        <div class="meter-fill" id="middayMeter" style="width:0%"></div>
-      </div>
-
+      <div class="meter"><div class="meter-fill" id="middayMeter" style="width:0%"></div></div>
       <div class="midday-detail" id="middayDetail">--</div>
     </section>
 
@@ -831,16 +333,13 @@
     </section>
 
     <details class="sim-drawer">
-      <summary>
-        <span>Tester une autre date / heure</span>
-        <span>▾</span>
-      </summary>
+      <summary><span>Tester une autre date / heure</span><span>▾</span></summary>
       <input class="sim-input" type="datetime-local" id="simInput" />
       <div class="pills-row" id="simPresets"></div>
     </details>
 
     <footer class="footer">
-      Calculs 100 % hors ligne depuis l’horloge de l’appareil • Pas de 0,5 h
+      Calculs 100 % hors ligne • Pas 0,5 h ≤ 10 h, puis 1 h au-delà
     </footer>
   </main>
 
@@ -849,6 +348,7 @@
       "use strict";
 
       const STORAGE_KEY = "hc_cycle_minutes_v1";
+      const THRESHOLD_MIN = 600; // 10 h : 0,5 h en dessous, 1 h au-delà
       const CYCLE_PRESETS = [150, 180, 210, 220, 240];
       const SUN_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>`;
       const SNOW_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>`;
@@ -869,9 +369,7 @@
       }
 
       function saveCycleMinutes(val) {
-        try {
-          localStorage.setItem(STORAGE_KEY, String(val));
-        } catch (_) {}
+        try { localStorage.setItem(STORAGE_KEY, String(val)); } catch (_) {}
       }
 
       function isSummer(date) {
@@ -887,45 +385,16 @@
         const slots = [];
         for (let d = -1; d <= 2; d++) {
           const day = makeLocalDate(now, d, 0, 0);
-          const summer = isSummer(day);
-          if (summer) {
-            slots.push({
-              id: `night-${d}`,
-              type: "night",
-              summer: true,
-              start: makeLocalDate(now, d, 1, 54),
-              end: makeLocalDate(now, d, 6, 54),
-              label: "01h54 – 06h54",
-              durationMin: 300
-            });
-            slots.push({
-              id: `midday-${d}`,
-              type: "midday",
-              summer: true,
-              start: makeLocalDate(now, d, 12, 54),
-              end: makeLocalDate(now, d, 15, 54),
-              label: "12h54 – 15h54",
-              durationMin: 180
-            });
+          if (isSummer(day)) {
+            slots.push(
+              { id: `night-${d}`, type: "night", summer: true, start: makeLocalDate(now, d, 1, 54), end: makeLocalDate(now, d, 6, 54), label: "01h54 – 06h54", durationMin: 300 },
+              { id: `midday-${d}`, type: "midday", summer: true, start: makeLocalDate(now, d, 12, 54), end: makeLocalDate(now, d, 15, 54), label: "12h54 – 15h54", durationMin: 180 }
+            );
           } else {
-            slots.push({
-              id: `night-${d}`,
-              type: "night",
-              summer: false,
-              start: makeLocalDate(now, d, 0, 54),
-              end: makeLocalDate(now, d, 6, 54),
-              label: "00h54 – 06h54",
-              durationMin: 360
-            });
-            slots.push({
-              id: `midday-${d}`,
-              type: "midday",
-              summer: false,
-              start: makeLocalDate(now, d, 12, 24),
-              end: makeLocalDate(now, d, 14, 24),
-              label: "12h24 – 14h24",
-              durationMin: 120
-            });
+            slots.push(
+              { id: `night-${d}`, type: "night", summer: false, start: makeLocalDate(now, d, 0, 54), end: makeLocalDate(now, d, 6, 54), label: "00h54 – 06h54", durationMin: 360 },
+              { id: `midday-${d}`, type: "midday", summer: false, start: makeLocalDate(now, d, 12, 24), end: makeLocalDate(now, d, 14, 24), label: "12h24 – 14h24", durationMin: 120 }
+            );
           }
         }
         return slots;
@@ -937,11 +406,18 @@
 
       function totalOverlapMin(runStart, runEnd, slots) {
         let sumMs = 0;
-        for (const s of slots) {
-          sumMs += overlapMs(runStart, runEnd, s.start.getTime(), s.end.getTime());
-        }
+        for (const s of slots) sumMs += overlapMs(runStart, runEnd, s.start.getTime(), s.end.getTime());
         return Math.round(sumMs / 60000);
       }
+
+      function buildDelaySteps(maxMin = 2160) {
+        const steps = [];
+        for (let m = 30; m <= THRESHOLD_MIN; m += 30) steps.push(m);
+        for (let m = THRESHOLD_MIN + 60; m <= maxMin; m += 60) steps.push(m);
+        return steps;
+      }
+
+      const DELAY_STEPS = buildDelaySteps(2160);
 
       function formatDelay(min) {
         const h = Math.floor(min / 60);
@@ -978,48 +454,28 @@
 
       function evaluateWindow(calcNowMs, slots, targetSlot) {
         const candidates = [];
-        const maxSteps = 72;
-        const firstStep = Math.ceil(cycleMin / 30);
+        const validDelays = DELAY_STEPS.filter((d) => d >= cycleMin);
 
-        if (cycleMin % 30 !== 0) {
+        if (!validDelays.includes(cycleMin)) {
           const runStart = calcNowMs;
           const runEnd = calcNowMs + cycleMin * 60000;
           const hcTarget = Math.round(overlapMs(runStart, runEnd, targetSlot.start.getTime(), targetSlot.end.getTime()) / 60000);
           const hcTotal = totalOverlapMin(runStart, runEnd, slots);
-          candidates.push({
-            delayMin: cycleMin,
-            runStart: new Date(runStart),
-            runEnd: new Date(runEnd),
-            hcTarget,
-            hcTotal,
-            hpMin: Math.max(0, cycleMin - hcTotal),
-            isImmediate: true
-          });
+          candidates.push({ delayMin: cycleMin, runStart: new Date(runStart), runEnd: new Date(runEnd), hcTarget, hcTotal, hpMin: Math.max(0, cycleMin - hcTotal), isImmediate: true });
         }
 
-        for (let k = firstStep; k <= maxSteps; k++) {
-          const delayMin = k * 30;
+        for (const delayMin of validDelays) {
           const runEnd = calcNowMs + delayMin * 60000;
           const runStart = runEnd - cycleMin * 60000;
           const hcTarget = Math.round(overlapMs(runStart, runEnd, targetSlot.start.getTime(), targetSlot.end.getTime()) / 60000);
           const hcTotal = totalOverlapMin(runStart, runEnd, slots);
-          candidates.push({
-            delayMin,
-            runStart: new Date(runStart),
-            runEnd: new Date(runEnd),
-            hcTarget,
-            hcTotal,
-            hpMin: Math.max(0, cycleMin - hcTotal),
-            isImmediate: delayMin === cycleMin
-          });
+          candidates.push({ delayMin, runStart: new Date(runStart), runEnd: new Date(runEnd), hcTarget, hcTotal, hpMin: Math.max(0, cycleMin - hcTotal), isImmediate: delayMin === cycleMin });
         }
 
-        let maxTarget = -1;
-        let maxTotal = -1;
+        let maxTarget = -1, maxTotal = -1;
         for (const c of candidates) {
           if (c.hcTarget > maxTarget || (c.hcTarget === maxTarget && c.hcTotal > maxTotal)) {
-            maxTarget = c.hcTarget;
-            maxTotal = c.hcTotal;
+            maxTarget = c.hcTarget; maxTotal = c.hcTotal;
           }
         }
 
@@ -1033,17 +489,14 @@
       function buildRunSegments(runStartMs, runEndMs, slots) {
         const points = [runStartMs, runEndMs];
         for (const s of slots) {
-          const st = s.start.getTime();
-          const en = s.end.getTime();
+          const st = s.start.getTime(), en = s.end.getTime();
           if (st > runStartMs && st < runEndMs) points.push(st);
           if (en > runStartMs && en < runEndMs) points.push(en);
         }
         points.sort((a, b) => a - b);
-
         const segs = [];
         for (let i = 0; i < points.length - 1; i++) {
-          const a = points[i];
-          const b = points[i + 1];
+          const a = points[i], b = points[i + 1];
           if (b <= a) continue;
           const mid = (a + b) / 2;
           const isHC = slots.some((s) => mid >= s.start.getTime() && mid < s.end.getTime());
@@ -1052,9 +505,7 @@
         return segs;
       }
 
-      function getActiveNow() {
-        return simulatedDate ? new Date(simulatedDate.getTime()) : new Date();
-      }
+      function getActiveNow() { return simulatedDate ? new Date(simulatedDate.getTime()) : new Date(); }
 
       function renderPresets() {
         const container = el("cyclePresets");
@@ -1064,12 +515,7 @@
           btn.type = "button";
           btn.className = "pill-btn" + (cycleMin === m ? " active" : "");
           btn.textContent = formatDuration(m);
-          btn.addEventListener("click", () => {
-            cycleMin = m;
-            selectedNightDelay = null;
-            saveCycleMinutes(cycleMin);
-            render();
-          });
+          btn.addEventListener("click", () => { cycleMin = m; selectedNightDelay = null; saveCycleMinutes(cycleMin); render(); });
           container.appendChild(btn);
         });
         el("cycleReadout").textContent = formatDelay(cycleMin);
@@ -1077,26 +523,22 @@
 
       function renderTimeline(targetSlot, opt, calcNowMs, slots) {
         const track = el("timelineTrack");
-        const runS = opt.runStart.getTime();
-        const runE = opt.runEnd.getTime();
+        const runS = opt.runStart.getTime(), runE = opt.runEnd.getTime();
         const padMs = 20 * 60000;
         const tStart = Math.min(targetSlot.start.getTime(), runS) - padMs;
         const tEnd = Math.max(targetSlot.end.getTime(), runE) + padMs;
         const span = Math.max(1, tEnd - tStart);
-
         const pct = (ms) => Math.max(0, Math.min(100, ((ms - tStart) / span) * 100));
 
         track.innerHTML = "";
-
         const hcDiv = document.createElement("div");
         hcDiv.className = "tl-hc";
         hcDiv.style.left = `${pct(targetSlot.start.getTime())}%`;
         hcDiv.style.width = `${Math.max(0.5, pct(targetSlot.end.getTime()) - pct(targetSlot.start.getTime()))}%`;
         track.appendChild(hcDiv);
 
-        const segs = buildRunSegments(runS, runE, slots);
         let hasHp = false;
-        for (const seg of segs) {
+        for (const seg of buildRunSegments(runS, runE, slots)) {
           if (!seg.isHC) hasHp = true;
           const d = document.createElement("div");
           d.className = `tl-seg ${seg.isHC ? "hc" : "hp"}`;
@@ -1124,12 +566,7 @@
         const slots = buildSlots(calcNow);
 
         el("liveTime").textContent = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
-        el("liveDate").textContent = now.toLocaleDateString("fr-FR", {
-          weekday: "long",
-          day: "numeric",
-          month: "long",
-          year: "numeric"
-        });
+        el("liveDate").textContent = now.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 
         const summerNow = isSummer(calcNow);
         el("seasonIcon").innerHTML = summerNow ? SUN_SVG : SNOW_SVG;
@@ -1162,60 +599,43 @@
         }
 
         const futureNights = slots.filter((s) => s.type === "night" && s.end.getTime() > calcNowMs);
-        let targetNight = futureNights[0];
-        let skippedCurrentNight = null;
-
+        let targetNight = futureNights[0], skippedCurrentNight = null;
         for (const n of futureNights) {
           const availableMin = Math.round((n.end.getTime() - Math.max(calcNowMs, n.start.getTime())) / 60000);
-          const slotFullCap = Math.min(cycleMin, n.durationMin);
-          if (availableMin >= slotFullCap) {
-            targetNight = n;
-            break;
-          }
-          if (!skippedCurrentNight && calcNowMs >= n.start.getTime() && calcNowMs < n.end.getTime()) {
-            skippedCurrentNight = n;
-          }
+          if (availableMin >= Math.min(cycleMin, n.durationMin)) { targetNight = n; break; }
+          if (!skippedCurrentNight && calcNowMs >= n.start.getTime() && calcNowMs < n.end.getTime()) skippedCurrentNight = n;
         }
 
         const calcKey = `${calcNowMs}-${cycleMin}-${targetNight.id}`;
         if (calcKey !== lastCalcKey) {
-          if (lastCalcKey !== "" && !lastCalcKey.startsWith(`${calcNowMs}-`)) {
-            selectedNightDelay = null;
-          }
+          if (lastCalcKey !== "" && !lastCalcKey.startsWith(`${calcNowMs}-`)) selectedNightDelay = null;
           lastCalcKey = calcKey;
         }
 
         const nightResult = evaluateWindow(calcNowMs, slots, targetNight);
         const chosen = nightResult.optimal.find((o) => o.delayMin === selectedNightDelay) || nightResult.best;
 
-        const targetDayLabel = formatDayOffset(targetNight.start, calcNow);
-        const nightSeasonTag = targetNight.summer ? "été" : "hiver";
-        el("heroWindowLabel").textContent = `Nuit ${targetDayLabel} • ${targetNight.label} (${nightSeasonTag})`;
+        el("heroWindowLabel").textContent = `Nuit ${formatDayOffset(targetNight.start, calcNow)} • ${targetNight.label} (${targetNight.summer ? "été" : "hiver"})`;
 
         const dialEl = el("dialValue");
         if (chosen.isImmediate) {
           el("dialCaption").textContent = "Inutile d’attendre :";
           dialEl.textContent = "Lancer maintenant";
           dialEl.classList.add("immediate");
-          el("dialSub").textContent = cycleMin % 30 === 0
-            ? `Équivaut à « Fin dans ${formatDelay(cycleMin)} »`
-            : `Sans départ différé (cycle de ${formatDuration(cycleMin)})`;
+          el("dialSub").textContent = `Sans départ différé (cycle de ${formatDuration(cycleMin)})`;
         } else {
           el("dialCaption").textContent = "Régler « Fin dans » sur";
           dialEl.textContent = formatDelay(chosen.delayMin);
           dialEl.classList.remove("immediate");
-          el("dialSub").textContent = `Lave-linge & sèche-linge ensemble (${formatDuration(cycleMin)})`;
+          el("dialSub").textContent = chosen.delayMin > THRESHOLD_MIN
+            ? `Pas 1 h (> 10 h) • ${formatDuration(cycleMin)}/appareil`
+            : `Pas 0,5 h (≤ 10 h) • ${formatDuration(cycleMin)}/appareil`;
         }
 
         const badge = el("heroCoverageBadge");
         const pctHc = chosen.hpMin === 0 ? 100 : Math.min(99, Math.round((chosen.hcTotal / cycleMin) * 100));
-        if (chosen.hpMin === 0) {
-          badge.className = "coverage-badge ok";
-          badge.textContent = "100 % HC";
-        } else {
-          badge.className = "coverage-badge warn";
-          badge.textContent = `${pctHc} % HC (${formatDuration(chosen.hpMin)} HP)`;
-        }
+        if (chosen.hpMin === 0) { badge.className = "coverage-badge ok"; badge.textContent = "100 % HC"; }
+        else { badge.className = "coverage-badge warn"; badge.textContent = `${pctHc} % HC (${formatDuration(chosen.hpMin)} HP)`; }
 
         el("startTime").textContent = formatClock(chosen.runStart);
         el("startDay").textContent = formatDayOffset(chosen.runStart, calcNow);
@@ -1224,8 +644,7 @@
 
         renderTimeline(targetNight, chosen, calcNowMs, slots);
 
-        const altSection = el("altSection");
-        const altPills = el("altPills");
+        const altSection = el("altSection"), altPills = el("altPills");
         if (nightResult.optimal.length > 1) {
           altSection.style.display = "block";
           altPills.innerHTML = "";
@@ -1234,45 +653,28 @@
             btn.type = "button";
             btn.className = "pill-btn" + (opt.delayMin === chosen.delayMin ? " active" : "");
             btn.textContent = opt.isImmediate ? "Maintenant" : formatDelay(opt.delayMin);
-            btn.addEventListener("click", () => {
-              selectedNightDelay = opt.delayMin;
-              render();
-            });
+            btn.addEventListener("click", () => { selectedNightDelay = opt.delayMin; render(); });
             altPills.appendChild(btn);
           });
-        } else {
-          altSection.style.display = "none";
-        }
+        } else { altSection.style.display = "none"; }
 
         const warnings = [];
-        if (chosen.delayMin > 1440) {
-          warnings.push(`Délai supérieur à 24 h (${formatDelay(chosen.delayMin)}) : si ton programmateur s’arrête à 24 h, vérifie la note ci-dessous ou relance un peu plus tard.`);
-        }
-        if (cycleMin > targetNight.durationMin) {
-          warnings.push(`Ton cycle (${formatDuration(cycleMin)}) dépasse la plage de nuit (${formatDuration(targetNight.durationMin)}) : ${formatDuration(chosen.hpMin)} resteront forcément en HP.`);
-        }
+        if (chosen.delayMin > 1440) warnings.push(`Délai supérieur à 24 h (${formatDelay(chosen.delayMin)}) : vérifie la limite de ton programmateur.`);
+        if (cycleMin > targetNight.durationMin) warnings.push(`Ton cycle (${formatDuration(cycleMin)}) dépasse la plage de nuit (${formatDuration(targetNight.durationMin)}).`);
         const warnEl = el("heroWarning");
-        if (warnings.length) {
-          warnEl.style.display = "block";
-          warnEl.textContent = warnings.join(" ");
-        } else {
-          warnEl.style.display = "none";
-        }
+        warnEl.style.display = warnings.length ? "block" : "none";
+        warnEl.textContent = warnings.join(" ");
 
         const infoEl = el("heroInfo");
         if (skippedCurrentNight) {
           const nowOverlap = totalOverlapMin(calcNowMs, calcNowMs + cycleMin * 60000, slots);
-          const nowPct = Math.round((nowOverlap / cycleMin) * 100);
           infoEl.style.display = "block";
-          infoEl.textContent = `Plage en cours jusqu’à ${formatClock(skippedCurrentNight.end)} : lancer immédiatement couvrirait encore ${formatDuration(nowOverlap)} / ${formatDuration(cycleMin)} (${nowPct} % HC).`;
-        } else {
-          infoEl.style.display = "none";
-        }
+          infoEl.textContent = `Plage en cours jusqu’à ${formatClock(skippedCurrentNight.end)} : lancer maintenant couvrirait ${formatDuration(nowOverlap)} / ${formatDuration(cycleMin)}.`;
+        } else { infoEl.style.display = "none"; }
 
         const middayTarget = slots.find((s) => s.type === "midday" && (s.end.getTime() - Math.max(calcNowMs, s.start.getTime())) >= 30 * 60000);
         if (middayTarget) {
-          const midRes = evaluateWindow(calcNowMs, slots, middayTarget);
-          const mb = midRes.best;
+          const mb = evaluateWindow(calcNowMs, slots, middayTarget).best;
           const mDay = formatDayOffset(middayTarget.start, calcNow);
           const mPct = Math.round((mb.hcTotal / cycleMin) * 100);
           el("middayTitle").textContent = mDay === "aujourd’hui" ? "Option midi (aujourd’hui)" : `Option midi (${mDay})`;
@@ -1281,64 +683,38 @@
           el("middayRatio").textContent = `${formatDuration(mb.hcTotal)} / ${formatDuration(cycleMin)} HC`;
           el("middayMeter").style.width = `${Math.min(100, mPct)}%`;
           el("middayDetail").innerHTML = mb.hpMin === 0
-            ? `Départ <strong>${formatClock(mb.runStart)}</strong> → fin <strong>${formatClock(mb.runEnd)}</strong> : cycle intégralement en HC.`
-            : `Départ <strong>${formatClock(mb.runStart)}</strong> → fin <strong>${formatClock(mb.runEnd)}</strong> : <strong>${mPct} %</strong> du cycle couvert (${formatDuration(mb.hpMin)} en HP).`;
+            ? `Départ <strong>${formatClock(mb.runStart)}</strong> → fin <strong>${formatClock(mb.runEnd)}</strong> : 100 % en HC.`
+            : `Départ <strong>${formatClock(mb.runStart)}</strong> → fin <strong>${formatClock(mb.runEnd)}</strong> : <strong>${mPct} %</strong> couvert (${formatDuration(mb.hpMin)} en HP).`;
         }
 
         const todayStr = calcNow.toDateString();
-        const todaySlots = slots.filter((s) => s.start.toDateString() === todayStr);
         const list = el("scheduleList");
         list.innerHTML = "";
-        todaySlots.forEach((s) => {
+        slots.filter((s) => s.start.toDateString() === todayStr).forEach((s) => {
           const row = document.createElement("div");
           const isActive = calcNowMs >= s.start.getTime() && calcNowMs < s.end.getTime();
           row.className = "schedule-row" + (isActive ? " active-slot" : "");
-          row.innerHTML = `
-            <span class="tag">${s.type === "night" ? "Nuit" : "Midi"} (${formatDuration(s.durationMin)})</span>
-            <span class="hours">${s.label}</span>
-          `;
+          row.innerHTML = `<span class="tag">${s.type === "night" ? "Nuit" : "Midi"} (${formatDuration(s.durationMin)})</span><span class="hours">${s.label}</span>`;
           list.appendChild(row);
         });
 
         renderPresets();
       }
 
-      el("decBtn").addEventListener("click", () => {
-        cycleMin = Math.max(30, cycleMin - 10);
-        selectedNightDelay = null;
-        saveCycleMinutes(cycleMin);
-        render();
-      });
-
-      el("incBtn").addEventListener("click", () => {
-        cycleMin = Math.min(420, cycleMin + 10);
-        selectedNightDelay = null;
-        saveCycleMinutes(cycleMin);
-        render();
-      });
-
-      el("refreshBtn").addEventListener("click", () => {
-        selectedNightDelay = null;
-        render();
-      });
+      el("decBtn").addEventListener("click", () => { cycleMin = Math.max(30, cycleMin - 10); selectedNightDelay = null; saveCycleMinutes(cycleMin); render(); });
+      el("incBtn").addEventListener("click", () => { cycleMin = Math.min(420, cycleMin + 10); selectedNightDelay = null; saveCycleMinutes(cycleMin); render(); });
+      el("refreshBtn").addEventListener("click", () => { selectedNightDelay = null; render(); });
 
       const simInput = el("simInput");
       simInput.value = toDatetimeLocalValue(new Date());
       simInput.addEventListener("change", () => {
         if (!simInput.value) return;
         const parsed = new Date(simInput.value);
-        if (!Number.isNaN(parsed.getTime())) {
-          simulatedDate = parsed;
-          selectedNightDelay = null;
-          render();
-        }
+        if (!Number.isNaN(parsed.getTime())) { simulatedDate = parsed; selectedNightDelay = null; render(); }
       });
 
       el("simResetBtn").addEventListener("click", () => {
-        simulatedDate = null;
-        selectedNightDelay = null;
-        simInput.value = toDatetimeLocalValue(new Date());
-        render();
+        simulatedDate = null; selectedNightDelay = null; simInput.value = toDatetimeLocalValue(new Date()); render();
       });
 
       const simCases = [
@@ -1356,25 +732,16 @@
         btn.className = "pill-btn";
         btn.textContent = sc.label;
         btn.addEventListener("click", () => {
-          simulatedDate = sc.make();
-          selectedNightDelay = null;
-          simInput.value = toDatetimeLocalValue(simulatedDate || new Date());
-          render();
+          simulatedDate = sc.make(); selectedNightDelay = null; simInput.value = toDatetimeLocalValue(simulatedDate || new Date()); render();
         });
         simPresets.appendChild(btn);
       });
 
       render();
-      setInterval(() => {
-        if (!simulatedDate) render();
-      }, 15000);
-      document.addEventListener("visibilitychange", () => {
-        if (!document.hidden && !simulatedDate) render();
-      });
+      setInterval(() => { if (!simulatedDate) render(); }, 15000);
+      document.addEventListener("visibilitychange", () => { if (!document.hidden && !simulatedDate) render(); });
 
-      if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      }
+      if ("serviceWorker" in navigator) { navigator.serviceWorker.register("./sw.js").catch(() => {}); }
     })();
   </script>
 </body>
