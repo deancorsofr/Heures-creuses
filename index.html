@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e0921" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Heures Creuses — Fin différée</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23181235'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%2322d3ee' stroke-width='4'/%3E%3Cpath d='M32 20v12l8 5' fill='none' stroke='%23a78bfa' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <style>
+    :root {
+      --bg: #0e0921;
+      --bg-glow-1: rgba(124, 58, 237, 0.22);
+      --bg-glow-2: rgba(34, 211, 238, 0.14);
+      --card: rgba(27, 19, 56, 0.88);
+      --card-elevated: rgba(37, 27, 74, 0.92);
+      --border: rgba(167, 139, 250, 0.20);
+      --border-strong: rgba(56, 189, 248, 0.42);
+      --text: #f5f3ff;
+      --muted: #a69ec9;
+      --accent: #a78bfa;
+      --primary: #7c3aed;
+      --cyan: #22d3ee;
+      --mint: #34d399;
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --mint-soft: rgba(52, 211, 153, 0.14);
+      --cyan-soft: rgba(34, 211, 238, 0.14);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 18px 40px rgba(4, 2, 12, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, var(--bg-glow-1), transparent 42%),
+        radial-gradient(circle at 88% 18%, var(--bg-glow-2), transparent 38%),
+        radial-gradient(circle at 50% 100%, rgba(76, 29, 149, 0.18), transparent 48%);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.45;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      padding: max(16px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 2px;
+    }
+
+    .clock-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .live-time {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .live-date {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-transform: capitalize;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .season-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .season-pill svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.93);
+    }
+
+    .icon-btn svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .sim-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-soft);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      font-size: 0.82rem;
+      color: #fde68a;
+    }
+
+    .sim-banner.active {
+      display: flex;
+    }
+
+    .sim-banner button {
+      border: none;
+      border-radius: 999px;
+      background: var(--amber);
+      color: #1f1300;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 6px 11px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+
+    .status-dot-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.16);
+      flex-shrink: 0;
+    }
+
+    .dot.hc {
+      background: var(--mint);
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.22);
+    }
+
+    .status-next {
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero {
+      background:
+        linear-gradient(160deg, rgba(124, 58, 237, 0.22) 0%, rgba(27, 19, 56, 0.94) 55%, rgba(15, 23, 52, 0.94) 100%);
+      border: 1px solid var(--border-strong);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #ddd6fe;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-label svg {
+      width: 17px;
+      height: 17px;
+      color: var(--cyan);
+    }
+
+    .coverage-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .coverage-badge.ok {
+      background: var(--mint-soft);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.34);
+    }
+
+    .coverage-badge.warn {
+      background: var(--amber-soft);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .dial-display {
+      text-align: center;
+      padding: 8px 4px 14px;
+    }
+
+    .dial-caption {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .dial-value {
+      font-size: clamp(3rem, 13vw, 4.1rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+      font-variant-numeric: tabular-nums;
+      background: linear-gradient(120deg, #ffffff 20%, #a5f3fc 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .dial-value.immediate {
+      font-size: clamp(1.9rem, 8.2vw, 2.5rem);
+      letter-spacing: -0.02em;
+    }
+
+    .dial-sub {
+      margin-top: 6px;
+      font-size: 0.84rem;
+      color: #c4b5fd;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .times-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .time-box {
+      background: rgba(14, 9, 33, 0.56);
+      border: 1px solid rgba(167, 139, 250, 0.16);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      text-align: center;
+    }
+
+    .time-box-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+    }
+
+    .time-box-value {
+      font-size: 1.32rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .time-box-day {
+      font-size: 0.75rem;
+      color: var(--cyan);
+      min-height: 1em;
+    }
+
+    .timeline-wrap {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(167, 139, 250, 0.16);
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timeline-track {
+      position: relative;
+      height: 22px;
+      border-radius: 999px;
+      background: rgba(14, 9, 33, 0.78);
+      border: 1px solid rgba(167, 139, 250, 0.18);
+      overflow: hidden;
+    }
+
+    .tl-hc {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: rgba(34, 211, 238, 0.18);
+      border-left: 1px dashed rgba(34, 211, 238, 0.7);
+      border-right: 1px dashed rgba(34, 211, 238, 0.7);
+    }
+
+    .tl-seg {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      border-radius: 999px;
+    }
+
+    .tl-seg.hc {
+      background: linear-gradient(90deg, #34d399, #22d3ee);
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.45);
+    }
+
+    .tl-seg.hp {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+    }
+
+    .tl-now {
+      position: absolute;
+      top: -2px;
+      bottom: -2px;
+      width: 2px;
+      background: #f5f3ff;
+      z-index: 4;
+    }
+
+    .timeline-legend {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+    }
+
+    .swatch.slot {
+      background: rgba(34, 211, 238, 0.25);
+      border: 1px solid rgba(34, 211, 238, 0.75);
+    }
+
+    .swatch.run-hc {
+      background: var(--mint);
+    }
+
+    .swatch.run-hp {
+      background: var(--amber);
+    }
+
+    .alt-section {
+      margin-top: 14px;
+    }
+
+    .alt-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: rgba(14, 9, 33, 0.55);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      border-color: #c4b5fd;
+      color: #fff;
+    }
+
+    .info-note {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      line-height: 1.4;
+      background: var(--amber-soft);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      color: #fde68a;
+    }
+
+    .info-note.soft {
+      background: var(--cyan-soft);
+      border-color: rgba(34, 211, 238, 0.28);
+      color: #cffafe;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .card-title svg {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
+    }
+
+    .card-hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(14, 9, 33, 0.55);
+      border: 1px solid rgba(167, 139, 250, 0.16);
+      border-radius: var(--radius-md);
+      padding: 6px;
+      margin-bottom: 10px;
+    }
+
+    .step-btn {
+      width: 46px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-elevated);
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .step-btn:active {
+      transform: scale(0.95);
+    }
+
+    .step-readout {
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .midday-summary {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .midday-dial {
+      font-size: 1.35rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--cyan);
+    }
+
+    .midday-window {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meter {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(14, 9, 33, 0.72);
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--accent));
+      transition: width 0.25s ease;
+    }
+
+    .midday-detail {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .midday-detail strong {
+      color: var(--text);
+    }
+
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .schedule-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(14, 9, 33, 0.48);
+      border: 1px solid rgba(167, 139, 250, 0.14);
+      font-size: 0.84rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .schedule-row.active-slot {
+      border-color: rgba(52, 211, 153, 0.55);
+      background: rgba(52, 211, 153, 0.1);
+    }
+
+    .schedule-row .tag {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .schedule-row .hours {
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    details.sim-drawer {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 15px;
+    }
+
+    details.sim-drawer summary {
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.sim-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.sim-drawer[open] summary {
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .sim-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(14, 9, 33, 0.8);
+      color: var(--text);
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+      color-scheme: dark;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.74rem;
+      color: rgba(166, 158, 201, 0.72);
+      padding: 4px 8px 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="clock-block">
+        <div class="live-time" id="liveTime">--:--</div>
+        <div class="live-date" id="liveDate">Chargement…</div>
+      </div>
+      <div class="header-actions">
+        <div class="season-pill" id="seasonPill">
+          <span id="seasonIcon"></span>
+          <span id="seasonText">--</span>
+        </div>
+        <button class="icon-btn" id="refreshBtn" type="button" aria-label="Actualiser">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <polyline points="21 3 21 9 15 9" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="sim-banner" id="simBanner">
+      <span id="simBannerText">Simulation active</span>
+      <button type="button" id="simResetBtn">Direct</button>
+    </div>
+
+    <div class="status-strip">
+      <div class="status-dot-wrap">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText">--</span>
+      </div>
+      <div class="status-next" id="statusNext">--</div>
+    </div>
+
+    <section class="card hero" aria-label="Réglage recommandé">
+      <div class="hero-top">
+        <span class="hero-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+          </svg>
+          <span id="heroWindowLabel">Prochaine nuit HC</span>
+        </span>
+        <span class="coverage-badge ok" id="heroCoverageBadge">--</span>
+      </div>
+
+      <div class="dial-display">
+        <div class="dial-caption" id="dialCaption">Régler « Fin dans » sur</div>
+        <div class="dial-value" id="dialValue">--</div>
+        <div class="dial-sub" id="dialSub">
+          <span>Lave-linge &amp; sèche-linge ensemble</span>
+        </div>
+      </div>
+
+      <div class="times-grid">
+        <div class="time-box">
+          <div class="time-box-label">Départ estimé</div>
+          <div class="time-box-value" id="startTime">--h--</div>
+          <div class="time-box-day" id="startDay"></div>
+        </div>
+        <div class="time-box">
+          <div class="time-box-label">Fin estimée</div>
+          <div class="time-box-value" id="endTime">--h--</div>
+          <div class="time-box-day" id="endDay"></div>
+        </div>
+      </div>
+
+      <div class="timeline-wrap">
+        <div class="timeline-header">
+          <span id="tlLabelLeft">--</span>
+          <span id="tlLabelRight">--</span>
+        </div>
+        <div class="timeline-track" id="timelineTrack"></div>
+        <div class="timeline-legend">
+          <span class="legend-item"><span class="swatch slot"></span>Plage HC nuit</span>
+          <span class="legend-item"><span class="swatch run-hc"></span>Cycle en HC</span>
+          <span class="legend-item" id="legendHp" style="display:none;"><span class="swatch run-hp"></span>Hors HC</span>
+        </div>
+      </div>
+
+      <div class="alt-section" id="altSection" style="display:none;">
+        <div class="alt-label">Autres réglages 0,5 h tout aussi optimaux :</div>
+        <div class="pills-row" id="altPills"></div>
+      </div>
+
+      <div class="info-note" id="heroWarning" style="display:none;"></div>
+      <div class="info-note soft" id="heroInfo" style="display:none;"></div>
+    </section>
+
+    <section class="card" aria-label="Durée des programmes">
+      <div class="card-title-row">
+        <span class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="2" width="16" height="20" rx="3" />
+            <circle cx="12" cy="13" r="4.5" />
+            <line x1="8" y1="6" x2="10" y2="6" />
+            <circle cx="15.5" cy="6" r="0.8" fill="currentColor" />
+          </svg>
+          Durée du programme
+        </span>
+        <span class="card-hint">Identique sur les 2 appareils</span>
+      </div>
+
+      <div class="stepper">
+        <button class="step-btn" type="button" id="decBtn" aria-label="Moins 10 minutes">−10</button>
+        <div class="step-readout" id="cycleReadout">3 h 30</div>
+        <button class="step-btn" type="button" id="incBtn" aria-label="Plus 10 minutes">+10</button>
+      </div>
+
+      <div class="pills-row" id="cyclePresets"></div>
+    </section>
+
+    <section class="card" aria-label="Plage de midi">
+      <div class="card-title-row">
+        <span class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <line x1="12" y1="2" x2="12" y2="4.5" />
+            <line x1="12" y1="19.5" x2="12" y2="22" />
+            <line x1="4.93" y1="4.93" x2="6.7" y2="6.7" />
+            <line x1="17.3" y1="17.3" x2="19.07" y2="19.07" />
+            <line x1="2" y1="12" x2="4.5" y2="12" />
+            <line x1="19.5" y1="12" x2="22" y2="12" />
+          </svg>
+          <span id="middayTitle">Option plage de midi</span>
+        </span>
+        <span class="midday-window" id="middayWindow">--</span>
+      </div>
+
+      <div class="midday-summary">
+        <span class="midday-dial" id="middayDial">--</span>
+        <span class="midday-window" id="middayRatio">--</span>
+      </div>
+
+      <div class="meter">
+        <div class="meter-fill" id="middayMeter" style="width:0%"></div>
+      </div>
+
+      <div class="midday-detail" id="middayDetail">--</div>
+    </section>
+
+    <section class="card" aria-label="Plages heures creuses">
+      <div class="card-title-row">
+        <span class="card-title">Plages du jour</span>
+        <span class="card-hint" id="seasonDatesHint">--</span>
+      </div>
+      <div class="schedule-list" id="scheduleList"></div>
+    </section>
+
+    <details class="sim-drawer">
+      <summary>
+        <span>Tester une autre date / heure</span>
+        <span>▾</span>
+      </summary>
+      <input class="sim-input" type="datetime-local" id="simInput" />
+      <div class="pills-row" id="simPresets"></div>
+    </details>
+
+    <footer class="footer">
+      Calculs 100 % hors ligne depuis l’horloge de l’appareil • Pas de 0,5 h
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "hc_cycle_minutes_v1";
+      const CYCLE_PRESETS = [150, 180, 210, 220, 240];
+      const SUN_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>`;
+      const SNOW_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>`;
+
+      let cycleMin = loadCycleMinutes();
+      let simulatedDate = null;
+      let selectedNightDelay = null;
+      let lastCalcKey = "";
+
+      const el = (id) => document.getElementById(id);
+
+      function loadCycleMinutes() {
+        try {
+          const saved = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+          if (!Number.isNaN(saved) && saved >= 30 && saved <= 420) return saved;
+        } catch (_) {}
+        return 210;
+      }
+
+      function saveCycleMinutes(val) {
+        try {
+          localStorage.setItem(STORAGE_KEY, String(val));
+        } catch (_) {}
+      }
+
+      function isSummer(date) {
+        const m = date.getMonth() + 1;
+        return m >= 4 && m <= 10;
+      }
+
+      function makeLocalDate(base, dayOffset, hh, mm) {
+        return new Date(base.getFullYear(), base.getMonth(), base.getDate() + dayOffset, hh, mm, 0, 0);
+      }
+
+      function buildSlots(now) {
+        const slots = [];
+        for (let d = -1; d <= 2; d++) {
+          const day = makeLocalDate(now, d, 0, 0);
+          const summer = isSummer(day);
+          if (summer) {
+            slots.push({
+              id: `night-${d}`,
+              type: "night",
+              summer: true,
+              start: makeLocalDate(now, d, 1, 54),
+              end: makeLocalDate(now, d, 6, 54),
+              label: "01h54 – 06h54",
+              durationMin: 300
+            });
+            slots.push({
+              id: `midday-${d}`,
+              type: "midday",
+              summer: true,
+              start: makeLocalDate(now, d, 12, 54),
+              end: makeLocalDate(now, d, 15, 54),
+              label: "12h54 – 15h54",
+              durationMin: 180
+            });
+          } else {
+            slots.push({
+              id: `night-${d}`,
+              type: "night",
+              summer: false,
+              start: makeLocalDate(now, d, 0, 54),
+              end: makeLocalDate(now, d, 6, 54),
+              label: "00h54 – 06h54",
+              durationMin: 360
+            });
+            slots.push({
+              id: `midday-${d}`,
+              type: "midday",
+              summer: false,
+              start: makeLocalDate(now, d, 12, 24),
+              end: makeLocalDate(now, d, 14, 24),
+              label: "12h24 – 14h24",
+              durationMin: 120
+            });
+          }
+        }
+        return slots;
+      }
+
+      function overlapMs(s1, e1, s2, e2) {
+        return Math.max(0, Math.min(e1, e2) - Math.max(s1, s2));
+      }
+
+      function totalOverlapMin(runStart, runEnd, slots) {
+        let sumMs = 0;
+        for (const s of slots) {
+          sumMs += overlapMs(runStart, runEnd, s.start.getTime(), s.end.getTime());
+        }
+        return Math.round(sumMs / 60000);
+      }
+
+      function formatDelay(min) {
+        const h = Math.floor(min / 60);
+        const m = min % 60;
+        return `${h} h ${String(m).padStart(2, "0")}`;
+      }
+
+      function formatDuration(min) {
+        const h = Math.floor(min / 60);
+        const m = min % 60;
+        if (h === 0) return `${m} min`;
+        if (m === 0) return `${h} h`;
+        return `${h} h ${String(m).padStart(2, "0")}`;
+      }
+
+      function formatClock(date) {
+        return `${String(date.getHours()).padStart(2, "0")}h${String(date.getMinutes()).padStart(2, "0")}`;
+      }
+
+      function formatDayOffset(date, ref) {
+        const a = new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+        const b = new Date(ref.getFullYear(), ref.getMonth(), ref.getDate()).getTime();
+        const diff = Math.round((a - b) / 86400000);
+        if (diff === 0) return "aujourd’hui";
+        if (diff === 1) return "demain";
+        if (diff === 2) return "après-demain";
+        return date.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" });
+      }
+
+      function toDatetimeLocalValue(d) {
+        const pad = (n) => String(n).padStart(2, "0");
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+
+      function evaluateWindow(calcNowMs, slots, targetSlot) {
+        const candidates = [];
+        const maxSteps = 72;
+        const firstStep = Math.ceil(cycleMin / 30);
+
+        if (cycleMin % 30 !== 0) {
+          const runStart = calcNowMs;
+          const runEnd = calcNowMs + cycleMin * 60000;
+          const hcTarget = Math.round(overlapMs(runStart, runEnd, targetSlot.start.getTime(), targetSlot.end.getTime()) / 60000);
+          const hcTotal = totalOverlapMin(runStart, runEnd, slots);
+          candidates.push({
+            delayMin: cycleMin,
+            runStart: new Date(runStart),
+            runEnd: new Date(runEnd),
+            hcTarget,
+            hcTotal,
+            hpMin: Math.max(0, cycleMin - hcTotal),
+            isImmediate: true
+          });
+        }
+
+        for (let k = firstStep; k <= maxSteps; k++) {
+          const delayMin = k * 30;
+          const runEnd = calcNowMs + delayMin * 60000;
+          const runStart = runEnd - cycleMin * 60000;
+          const hcTarget = Math.round(overlapMs(runStart, runEnd, targetSlot.start.getTime(), targetSlot.end.getTime()) / 60000);
+          const hcTotal = totalOverlapMin(runStart, runEnd, slots);
+          candidates.push({
+            delayMin,
+            runStart: new Date(runStart),
+            runEnd: new Date(runEnd),
+            hcTarget,
+            hcTotal,
+            hpMin: Math.max(0, cycleMin - hcTotal),
+            isImmediate: delayMin === cycleMin
+          });
+        }
+
+        let maxTarget = -1;
+        let maxTotal = -1;
+        for (const c of candidates) {
+          if (c.hcTarget > maxTarget || (c.hcTarget === maxTarget && c.hcTotal > maxTotal)) {
+            maxTarget = c.hcTarget;
+            maxTotal = c.hcTotal;
+          }
+        }
+
+        const optimal = candidates
+          .filter((c) => c.hcTarget === maxTarget && c.hcTotal === maxTotal)
+          .sort((a, b) => a.delayMin - b.delayMin);
+
+        return { best: optimal[0], optimal };
+      }
+
+      function buildRunSegments(runStartMs, runEndMs, slots) {
+        const points = [runStartMs, runEndMs];
+        for (const s of slots) {
+          const st = s.start.getTime();
+          const en = s.end.getTime();
+          if (st > runStartMs && st < runEndMs) points.push(st);
+          if (en > runStartMs && en < runEndMs) points.push(en);
+        }
+        points.sort((a, b) => a - b);
+
+        const segs = [];
+        for (let i = 0; i < points.length - 1; i++) {
+          const a = points[i];
+          const b = points[i + 1];
+          if (b <= a) continue;
+          const mid = (a + b) / 2;
+          const isHC = slots.some((s) => mid >= s.start.getTime() && mid < s.end.getTime());
+          segs.push({ start: a, end: b, isHC });
+        }
+        return segs;
+      }
+
+      function getActiveNow() {
+        return simulatedDate ? new Date(simulatedDate.getTime()) : new Date();
+      }
+
+      function renderPresets() {
+        const container = el("cyclePresets");
+        container.innerHTML = "";
+        CYCLE_PRESETS.forEach((m) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pill-btn" + (cycleMin === m ? " active" : "");
+          btn.textContent = formatDuration(m);
+          btn.addEventListener("click", () => {
+            cycleMin = m;
+            selectedNightDelay = null;
+            saveCycleMinutes(cycleMin);
+            render();
+          });
+          container.appendChild(btn);
+        });
+        el("cycleReadout").textContent = formatDelay(cycleMin);
+      }
+
+      function renderTimeline(targetSlot, opt, calcNowMs, slots) {
+        const track = el("timelineTrack");
+        const runS = opt.runStart.getTime();
+        const runE = opt.runEnd.getTime();
+        const padMs = 20 * 60000;
+        const tStart = Math.min(targetSlot.start.getTime(), runS) - padMs;
+        const tEnd = Math.max(targetSlot.end.getTime(), runE) + padMs;
+        const span = Math.max(1, tEnd - tStart);
+
+        const pct = (ms) => Math.max(0, Math.min(100, ((ms - tStart) / span) * 100));
+
+        track.innerHTML = "";
+
+        const hcDiv = document.createElement("div");
+        hcDiv.className = "tl-hc";
+        hcDiv.style.left = `${pct(targetSlot.start.getTime())}%`;
+        hcDiv.style.width = `${Math.max(0.5, pct(targetSlot.end.getTime()) - pct(targetSlot.start.getTime()))}%`;
+        track.appendChild(hcDiv);
+
+        const segs = buildRunSegments(runS, runE, slots);
+        let hasHp = false;
+        for (const seg of segs) {
+          if (!seg.isHC) hasHp = true;
+          const d = document.createElement("div");
+          d.className = `tl-seg ${seg.isHC ? "hc" : "hp"}`;
+          d.style.left = `${pct(seg.start)}%`;
+          d.style.width = `${Math.max(0.8, pct(seg.end) - pct(seg.start))}%`;
+          track.appendChild(d);
+        }
+
+        if (calcNowMs >= tStart && calcNowMs <= tEnd) {
+          const nowLine = document.createElement("div");
+          nowLine.className = "tl-now";
+          nowLine.style.left = `${pct(calcNowMs)}%`;
+          track.appendChild(nowLine);
+        }
+
+        el("legendHp").style.display = hasHp ? "inline-flex" : "none";
+        el("tlLabelLeft").textContent = `HC ${formatClock(targetSlot.start)}`;
+        el("tlLabelRight").textContent = `fin HC ${formatClock(targetSlot.end)}`;
+      }
+
+      function render() {
+        const now = getActiveNow();
+        const calcNow = new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours(), now.getMinutes(), 0, 0);
+        const calcNowMs = calcNow.getTime();
+        const slots = buildSlots(calcNow);
+
+        el("liveTime").textContent = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        el("liveDate").textContent = now.toLocaleDateString("fr-FR", {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        });
+
+        const summerNow = isSummer(calcNow);
+        el("seasonIcon").innerHTML = summerNow ? SUN_SVG : SNOW_SVG;
+        el("seasonText").textContent = summerNow ? "Été" : "Hiver";
+        el("seasonDatesHint").textContent = summerNow ? "1er avr. – 31 oct." : "1er nov. – 31 mars";
+
+        const simBanner = el("simBanner");
+        if (simulatedDate) {
+          simBanner.classList.add("active");
+          el("simBannerText").textContent = `Simulation : ${now.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })} à ${formatClock(now)}`;
+        } else {
+          simBanner.classList.remove("active");
+        }
+
+        const activeSlot = slots.find((s) => calcNowMs >= s.start.getTime() && calcNowMs < s.end.getTime());
+        const statusDot = el("statusDot");
+        if (activeSlot) {
+          statusDot.classList.add("hc");
+          el("statusText").textContent = "En Heures Creuses";
+          const remMin = Math.round((activeSlot.end.getTime() - calcNowMs) / 60000);
+          el("statusNext").textContent = `Fin à ${formatClock(activeSlot.end)} (${formatDuration(remMin)})`;
+        } else {
+          statusDot.classList.remove("hc");
+          el("statusText").textContent = "En Heures Pleines";
+          const nextSlot = slots.find((s) => s.start.getTime() > calcNowMs);
+          if (nextSlot) {
+            const waitMin = Math.round((nextSlot.start.getTime() - calcNowMs) / 60000);
+            el("statusNext").textContent = `HC à ${formatClock(nextSlot.start)} (dans ${formatDuration(waitMin)})`;
+          }
+        }
+
+        const futureNights = slots.filter((s) => s.type === "night" && s.end.getTime() > calcNowMs);
+        let targetNight = futureNights[0];
+        let skippedCurrentNight = null;
+
+        for (const n of futureNights) {
+          const availableMin = Math.round((n.end.getTime() - Math.max(calcNowMs, n.start.getTime())) / 60000);
+          const slotFullCap = Math.min(cycleMin, n.durationMin);
+          if (availableMin >= slotFullCap) {
+            targetNight = n;
+            break;
+          }
+          if (!skippedCurrentNight && calcNowMs >= n.start.getTime() && calcNowMs < n.end.getTime()) {
+            skippedCurrentNight = n;
+          }
+        }
+
+        const calcKey = `${calcNowMs}-${cycleMin}-${targetNight.id}`;
+        if (calcKey !== lastCalcKey) {
+          if (lastCalcKey !== "" && !lastCalcKey.startsWith(`${calcNowMs}-`)) {
+            selectedNightDelay = null;
+          }
+          lastCalcKey = calcKey;
+        }
+
+        const nightResult = evaluateWindow(calcNowMs, slots, targetNight);
+        const chosen = nightResult.optimal.find((o) => o.delayMin === selectedNightDelay) || nightResult.best;
+
+        const targetDayLabel = formatDayOffset(targetNight.start, calcNow);
+        const nightSeasonTag = targetNight.summer ? "été" : "hiver";
+        el("heroWindowLabel").textContent = `Nuit ${targetDayLabel} • ${targetNight.label} (${nightSeasonTag})`;
+
+        const dialEl = el("dialValue");
+        if (chosen.isImmediate) {
+          el("dialCaption").textContent = "Inutile d’attendre :";
+          dialEl.textContent = "Lancer maintenant";
+          dialEl.classList.add("immediate");
+          el("dialSub").textContent = cycleMin % 30 === 0
+            ? `Équivaut à « Fin dans ${formatDelay(cycleMin)} »`
+            : `Sans départ différé (cycle de ${formatDuration(cycleMin)})`;
+        } else {
+          el("dialCaption").textContent = "Régler « Fin dans » sur";
+          dialEl.textContent = formatDelay(chosen.delayMin);
+          dialEl.classList.remove("immediate");
+          el("dialSub").textContent = `Lave-linge & sèche-linge ensemble (${formatDuration(cycleMin)})`;
+        }
+
+        const badge = el("heroCoverageBadge");
+        const pctHc = chosen.hpMin === 0 ? 100 : Math.min(99, Math.round((chosen.hcTotal / cycleMin) * 100));
+        if (chosen.hpMin === 0) {
+          badge.className = "coverage-badge ok";
+          badge.textContent = "100 % HC";
+        } else {
+          badge.className = "coverage-badge warn";
+          badge.textContent = `${pctHc} % HC (${formatDuration(chosen.hpMin)} HP)`;
+        }
+
+        el("startTime").textContent = formatClock(chosen.runStart);
+        el("startDay").textContent = formatDayOffset(chosen.runStart, calcNow);
+        el("endTime").textContent = formatClock(chosen.runEnd);
+        el("endDay").textContent = formatDayOffset(chosen.runEnd, calcNow);
+
+        renderTimeline(targetNight, chosen, calcNowMs, slots);
+
+        const altSection = el("altSection");
+        const altPills = el("altPills");
+        if (nightResult.optimal.length > 1) {
+          altSection.style.display = "block";
+          altPills.innerHTML = "";
+          nightResult.optimal.forEach((opt) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "pill-btn" + (opt.delayMin === chosen.delayMin ? " active" : "");
+            btn.textContent = opt.isImmediate ? "Maintenant" : formatDelay(opt.delayMin);
+            btn.addEventListener("click", () => {
+              selectedNightDelay = opt.delayMin;
+              render();
+            });
+            altPills.appendChild(btn);
+          });
+        } else {
+          altSection.style.display = "none";
+        }
+
+        const warnings = [];
+        if (chosen.delayMin > 1440) {
+          warnings.push(`Délai supérieur à 24 h (${formatDelay(chosen.delayMin)}) : si ton programmateur s’arrête à 24 h, vérifie la note ci-dessous ou relance un peu plus tard.`);
+        }
+        if (cycleMin > targetNight.durationMin) {
+          warnings.push(`Ton cycle (${formatDuration(cycleMin)}) dépasse la plage de nuit (${formatDuration(targetNight.durationMin)}) : ${formatDuration(chosen.hpMin)} resteront forcément en HP.`);
+        }
+        const warnEl = el("heroWarning");
+        if (warnings.length) {
+          warnEl.style.display = "block";
+          warnEl.textContent = warnings.join(" ");
+        } else {
+          warnEl.style.display = "none";
+        }
+
+        const infoEl = el("heroInfo");
+        if (skippedCurrentNight) {
+          const nowOverlap = totalOverlapMin(calcNowMs, calcNowMs + cycleMin * 60000, slots);
+          const nowPct = Math.round((nowOverlap / cycleMin) * 100);
+          infoEl.style.display = "block";
+          infoEl.textContent = `Plage en cours jusqu’à ${formatClock(skippedCurrentNight.end)} : lancer immédiatement couvrirait encore ${formatDuration(nowOverlap)} / ${formatDuration(cycleMin)} (${nowPct} % HC).`;
+        } else {
+          infoEl.style.display = "none";
+        }
+
+        const middayTarget = slots.find((s) => s.type === "midday" && (s.end.getTime() - Math.max(calcNowMs, s.start.getTime())) >= 30 * 60000);
+        if (middayTarget) {
+          const midRes = evaluateWindow(calcNowMs, slots, middayTarget);
+          const mb = midRes.best;
+          const mDay = formatDayOffset(middayTarget.start, calcNow);
+          const mPct = Math.round((mb.hcTotal / cycleMin) * 100);
+          el("middayTitle").textContent = mDay === "aujourd’hui" ? "Option midi (aujourd’hui)" : `Option midi (${mDay})`;
+          el("middayWindow").textContent = middayTarget.label;
+          el("middayDial").textContent = mb.isImmediate ? "Lancer maintenant" : `Fin dans ${formatDelay(mb.delayMin)}`;
+          el("middayRatio").textContent = `${formatDuration(mb.hcTotal)} / ${formatDuration(cycleMin)} HC`;
+          el("middayMeter").style.width = `${Math.min(100, mPct)}%`;
+          el("middayDetail").innerHTML = mb.hpMin === 0
+            ? `Départ <strong>${formatClock(mb.runStart)}</strong> → fin <strong>${formatClock(mb.runEnd)}</strong> : cycle intégralement en HC.`
+            : `Départ <strong>${formatClock(mb.runStart)}</strong> → fin <strong>${formatClock(mb.runEnd)}</strong> : <strong>${mPct} %</strong> du cycle couvert (${formatDuration(mb.hpMin)} en HP).`;
+        }
+
+        const todayStr = calcNow.toDateString();
+        const todaySlots = slots.filter((s) => s.start.toDateString() === todayStr);
+        const list = el("scheduleList");
+        list.innerHTML = "";
+        todaySlots.forEach((s) => {
+          const row = document.createElement("div");
+          const isActive = calcNowMs >= s.start.getTime() && calcNowMs < s.end.getTime();
+          row.className = "schedule-row" + (isActive ? " active-slot" : "");
+          row.innerHTML = `
+            <span class="tag">${s.type === "night" ? "Nuit" : "Midi"} (${formatDuration(s.durationMin)})</span>
+            <span class="hours">${s.label}</span>
+          `;
+          list.appendChild(row);
+        });
+
+        renderPresets();
+      }
+
+      el("decBtn").addEventListener("click", () => {
+        cycleMin = Math.max(30, cycleMin - 10);
+        selectedNightDelay = null;
+        saveCycleMinutes(cycleMin);
+        render();
+      });
+
+      el("incBtn").addEventListener("click", () => {
+        cycleMin = Math.min(420, cycleMin + 10);
+        selectedNightDelay = null;
+        saveCycleMinutes(cycleMin);
+        render();
+      });
+
+      el("refreshBtn").addEventListener("click", () => {
+        selectedNightDelay = null;
+        render();
+      });
+
+      const simInput = el("simInput");
+      simInput.value = toDatetimeLocalValue(new Date());
+      simInput.addEventListener("change", () => {
+        if (!simInput.value) return;
+        const parsed = new Date(simInput.value);
+        if (!Number.isNaN(parsed.getTime())) {
+          simulatedDate = parsed;
+          selectedNightDelay = null;
+          render();
+        }
+      });
+
+      el("simResetBtn").addEventListener("click", () => {
+        simulatedDate = null;
+        selectedNightDelay = null;
+        simInput.value = toDatetimeLocalValue(new Date());
+        render();
+      });
+
+      const simCases = [
+        { label: "Juin 22h", make: () => new Date(new Date().getFullYear(), 5, 15, 22, 0, 0) },
+        { label: "Hiver 21h", make: () => new Date(new Date().getFullYear(), 0, 15, 21, 0, 0) },
+        { label: "31 mars 22h", make: () => new Date(new Date().getFullYear(), 2, 31, 22, 0, 0) },
+        { label: "Été 03h", make: () => new Date(new Date().getFullYear(), 6, 10, 3, 0, 0) },
+        { label: "Direct", make: () => null }
+      ];
+
+      const simPresets = el("simPresets");
+      simCases.forEach((sc) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill-btn";
+        btn.textContent = sc.label;
+        btn.addEventListener("click", () => {
+          simulatedDate = sc.make();
+          selectedNightDelay = null;
+          simInput.value = toDatetimeLocalValue(simulatedDate || new Date());
+          render();
+        });
+        simPresets.appendChild(btn);
+      });
+
+      render();
+      setInterval(() => {
+        if (!simulatedDate) render();
+      }, 15000);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && !simulatedDate) render();
+      });
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>
