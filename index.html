@@ -338,9 +338,7 @@
       <div class="pills-row" id="simPresets"></div>
     </details>
 
-    <footer class="footer">
-      Calculs 100 % hors ligne • Pas 0,5 h ≤ 10 h, puis 1 h au-delà
-    </footer>
+    <footer class="footer" id="appFooter"></footer>
   </main>
 
   <script>
@@ -348,6 +346,7 @@
       "use strict";
 
       const STORAGE_KEY = "hc_cycle_minutes_v1";
+      const APP_VERSION = "v1.1.0";
       const THRESHOLD_MIN = 600; // 10 h : 0,5 h en dessous, 1 h au-delà
       const CYCLE_PRESETS = [150, 180, 210, 220, 240];
       const SUN_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>`;
@@ -698,6 +697,7 @@
           list.appendChild(row);
         });
 
+        el("appFooter").textContent = `Calculs 100 % hors ligne • Pas 0,5 h ≤ 10 h, puis 1 h au-delà • ${APP_VERSION}`;
         renderPresets();
       }
 

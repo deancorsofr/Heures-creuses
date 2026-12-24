@@ -1,4 +1,4 @@
-const CACHE = "hc-pwa-v1";
+const CACHE = "hc-pwa-v1.1.0";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
